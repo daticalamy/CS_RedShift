@@ -1,0 +1,10 @@
+databaseChangeLog:
+  ############################################################################
+  # v1.40
+  #
+  # Add new tables and update routines for feature XYZ.
+  ############################################################################
+
+  - include:
+      file: db.changelog-v1.40.yaml
+      relativeToChangelogFile: true

@@ -1,0 +1,47 @@
+databaseChangeLog:
+  - changeSet:
+      id: v1.40-start
+      author: your-name
+      labels: "version-1.40"
+      context: "all"
+      comment: "Tag the database for rollback before v1.40 changes"
+      changes:
+        - tagDatabase:
+            tag: v1.40
+
+  - changeSet:
+      id: v1.40-001-tables
+      author: your-name
+      labels: "version-1.40,tables"
+      context: "schema-change"
+      comment: "Add new tables for feature XYZ"
+      changes:
+        - sqlFile:
+            path: releases/v1.40/tables/001-common-tables.sql
+            relativeToChangelogFile: true
+            splitStatements: true
+            stripComments: false
+
+  - changeSet:
+      id: v1.40-002-functions
+      author: your-name
+      labels: "version-1.40,functions"
+      context: "schema-change"
+      comment: "Add/update routines for feature XYZ"
+      runOnChange: true
+      changes:
+        - sqlFile:
+            path: releases/v1.40/functions/001-common-routines.sql
+            relativeToChangelogFile: true
+            splitStatements: false
+            stripComments: false
+
+  - changeSet:
+      id: v1.40-end
+      author: your-name
+      labels: "version-1.40"
+      context: "all"
+      comment: "Tag the database to mark v1.40 as complete"
+      changes:
+        - tagDatabase:
+            tag: v1.40-end
